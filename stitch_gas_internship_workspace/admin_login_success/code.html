@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GAS Internship - Login Success</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#07006c",
+                        "secondary-fixed": "#e1e0ff",
+                        "on-secondary": "#1000a9",
+                        "surface-container-low": "#131b2e",
+                        "on-primary-fixed": "#001849",
+                        "on-secondary-container": "#b0b2ff",
+                        "on-surface-variant": "#c2c6d8",
+                        "on-primary": "#002b75",
+                        "surface-variant": "#2d3449",
+                        "surface-container": "#171f33",
+                        "on-tertiary": "#5d1900",
+                        "secondary": "#c0c1ff",
+                        "primary-container": "#0066ff",
+                        "error": "#ffb4ab",
+                        "surface-dim": "#0b1326",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#ffb59d",
+                        "surface": "#0b1326",
+                        "secondary-container": "#3131c0",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "surface-container-lowest": "#060e20",
+                        "on-tertiary-fixed-variant": "#832600",
+                        "primary-fixed": "#dae1ff",
+                        "on-background": "#dae2fd",
+                        "on-surface": "#dae2fd",
+                        "surface-container-highest": "#2d3449",
+                        "on-tertiary-fixed": "#390c00",
+                        "tertiary-fixed-dim": "#ffb59d",
+                        "outline-variant": "#424656",
+                        "tertiary-container": "#cc4204",
+                        "background": "#0b1326",
+                        "surface-tint": "#b3c5ff",
+                        "on-primary-container": "#f8f7ff",
+                        "on-tertiary-container": "#fff6f4",
+                        "on-secondary-fixed-variant": "#2f2ebe",
+                        "tertiary-fixed": "#ffdbd0",
+                        "on-primary-fixed-variant": "#003fa4",
+                        "surface-bright": "#31394d",
+                        "secondary-fixed-dim": "#c0c1ff",
+                        "outline": "#8c90a1",
+                        "inverse-surface": "#dae2fd",
+                        "inverse-primary": "#0054d6",
+                        "on-error": "#690005",
+                        "surface-container-high": "#222a3d",
+                        "primary": "#b3c5ff",
+                        "inverse-on-surface": "#283044",
+                        "error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "2xl": "64px",
+                        "sidebar_width": "260px",
+                        "xs": "4px",
+                        "xl": "40px",
+                        "sm": "8px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            overflow: hidden;
+        }
+        .mesh-gradient {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(0, 102, 255, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(49, 49, 192, 0.1) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(0, 84, 214, 0.1) 0px, transparent 50%);
+            z-index: -1;
+        }
+
+        .glass-card {
+            background: rgba(23, 31, 51, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px -5px rgba(0,0,0,0.3);
+        }
+
+        .animate-pulse-slow {
+            animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(1.02); }
+        }
+
+        .concentric-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            animation: circle-expand 2s ease-out infinite;
+        }
+
+        @keyframes circle-expand {
+            0% { width: 64px; height: 64px; opacity: 1; border-width: 2px; }
+            100% { width: 140px; height: 140px; opacity: 0; border-width: 1px; }
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen text-on-surface font-body-md">
+<!-- Atmospheric Background -->
+<div class="mesh-gradient"></div>
+<!-- Success Content -->
+<main class="relative z-10 w-full max-w-[480px] px-md">
+<!-- Glassmorphic Card -->
+<div class="glass-card rounded-xl p-xl flex flex-col items-center text-center">
+<!-- Animated Checkmark Icon Section -->
+<div class="relative w-32 h-32 flex items-center justify-center mb-lg">
+<div class="concentric-circle" style="animation-delay: 0s;"></div>
+<div class="concentric-circle" style="animation-delay: 0.6s;"></div>
+<div class="concentric-circle" style="animation-delay: 1.2s;"></div>
+<div class="relative z-10 w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center border border-green-500/30">
+<span class="material-symbols-outlined text-green-400 !text-[40px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Typography Content -->
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs">
+                Welcome, Admin!
+            </h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-xl">
+                Session Initialized Successfully
+            </p>
+<!-- Security Badge Section -->
+<div class="flex items-center gap-3 bg-surface-container-high/50 border border-white/5 px-md py-sm rounded-lg mb-xl">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="security">security</span>
+<span class="font-label-md text-label-md text-on-surface-variant tracking-wider uppercase">
+                    Workstation recognized and secured
+                </span>
+<span class="material-symbols-outlined text-green-400 text-[18px]" data-icon="lock" style="font-variation-settings: 'FILL' 1;">lock</span>
+</div>
+<!-- Action Button -->
+<a class="w-full" href="/dashboard">
+<button class="w-full bg-primary-container text-on-primary-container font-headline-md text-headline-md py-4 rounded-lg shadow-lg hover:brightness-110 active:scale-95 transition-all duration-200 animate-pulse-slow flex items-center justify-center gap-2 group">
+                    Proceed to Dashboard
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</a>
+<!-- Technical Detail Footer -->
+<div class="mt-xl flex flex-col items-center gap-2">
+<div class="w-12 h-[2px] bg-primary/20 rounded-full"></div>
+<p class="font-label-md text-label-md text-outline tracking-widest uppercase opacity-60">
+                    GAS-INTERNAL-AUTH-V2.4
+                </p>
+</div>
+</div>
+<!-- Decorative Elements -->
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-primary/10 blur-[80px] rounded-full"></div>
+<div class="absolute -bottom-10 -left-10 w-40 h-40 bg-secondary/10 blur-[80px] rounded-full"></div>
+</main>
+<!-- Micro-interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const card = document.querySelector('.glass-card');
+            
+            // Subtle parallax effect based on mouse movement
+            window.addEventListener('mousemove', (e) => {
+                const xAxis = (window.innerWidth / 2 - e.pageX) / 50;
+                const yAxis = (window.innerHeight / 2 - e.pageY) / 50;
+                card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+            });
+
+            // Reset transform on mouse leave
+            window.addEventListener('mouseleave', () => {
+                card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+                card.style.transition = 'all 0.5s ease';
+            });
+
+            // Re-enable hover speed
+            window.addEventListener('mouseenter', () => {
+                card.style.transition = 'none';
+            });
+        });
+    </script>
+</body></html>

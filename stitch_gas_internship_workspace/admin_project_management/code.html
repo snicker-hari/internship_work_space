@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InternFlow Admin | Project Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b1326;
+            color: #dae2fd;
+        }
+        .glass-card {
+            background: rgba(23, 31, 51, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.2s ease-in-out;
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(179, 197, 255, 0.2);
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pill-indicator {
+            position: absolute;
+            left: 0;
+            width: 4px;
+            height: 24px;
+            background-color: #b3c5ff;
+            border-radius: 0 4px 4px 0;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#f8f7ff",
+                    "tertiary-fixed": "#ffdbd0",
+                    "on-secondary-fixed-variant": "#2f2ebe",
+                    "surface-container-low": "#131b2e",
+                    "on-secondary-container": "#b0b2ff",
+                    "primary": "#b3c5ff",
+                    "outline": "#8c90a1",
+                    "inverse-surface": "#dae2fd",
+                    "inverse-on-surface": "#283044",
+                    "secondary-fixed": "#e1e0ff",
+                    "error": "#ffb4ab",
+                    "inverse-primary": "#0054d6",
+                    "surface-dim": "#0b1326",
+                    "surface-container": "#171f33",
+                    "tertiary-fixed-dim": "#ffb59d",
+                    "surface": "#0b1326",
+                    "secondary": "#c0c1ff",
+                    "primary-fixed": "#dae1ff",
+                    "on-surface": "#dae2fd",
+                    "on-secondary-fixed": "#07006c",
+                    "on-error": "#690005",
+                    "on-primary-fixed": "#001849",
+                    "surface-variant": "#2d3449",
+                    "surface-bright": "#31394d",
+                    "error-container": "#93000a",
+                    "surface-container-high": "#222a3d",
+                    "on-tertiary": "#5d1900",
+                    "on-surface-variant": "#c2c6d8",
+                    "on-primary-fixed-variant": "#003fa4",
+                    "surface-container-highest": "#2d3449",
+                    "on-tertiary-container": "#fff6f4",
+                    "surface-container-lowest": "#060e20",
+                    "primary-fixed-dim": "#b3c5ff",
+                    "background": "#0b1326",
+                    "on-tertiary-fixed-variant": "#832600",
+                    "outline-variant": "#424656",
+                    "on-primary": "#002b75",
+                    "secondary-container": "#3131c0",
+                    "on-secondary": "#1000a9",
+                    "primary-container": "#0066ff",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#390c00",
+                    "tertiary-container": "#cc4204",
+                    "on-background": "#dae2fd",
+                    "tertiary": "#ffb59d",
+                    "secondary-fixed-dim": "#c0c1ff",
+                    "surface-tint": "#b3c5ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "xl": "40px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "2xl": "64px",
+                    "base": "4px",
+                    "xs": "4px",
+                    "sidebar_width": "260px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen w-sidebar_width fixed left-0 top-0 bg-surface-container/30 backdrop-blur-xl border-r border-white/10 shadow-xl z-50 p-md gap-sm">
+<div class="flex items-center gap-md mb-xl px-sm">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="Company Logo" class="w-6 h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCztaPhTYf0NSZPqXsh9_59Fas4kKskpRi_mBSe23jduI84B532GWsPVf_LayPMXY560My2Bs9Ityg3ftz0MQNRBxoWvtDsEaSA0CeYLv7f3bAOvqO1g0-CbuZ7mgpeb3KnT9zRPoUg0qJ04DhPKyiaJTag8e4wbx1lJixmuRhR9IP7j82d9snyRAcD1OkkVaR5WUb1SmvuuJjE0rxHyiE1Dx1AU7fhWG70qeJGxFH-ExGMKjs50AnMxG6Ij5IHkThGBdJPG70knSqa"/>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-primary leading-tight">Workspace Admin</h1>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Standard Tier</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-xs">
+<!-- Nav Items mapped from JSON -->
+<a class="flex items-center gap-md px-md py-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Students</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span>Attendance</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span>Tasks</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm font-label-md text-label-md bg-primary-container text-on-primary-container rounded-lg border-l-4 border-primary translate-x-1 transition-transform relative" href="#">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+<span>Projects</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="video_call">video_call</span>
+<span>Meetings</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+<span>Certificates</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Reports</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-xs pt-lg border-t border-white/5">
+<button class="w-full mb-md bg-primary text-on-primary font-bold py-md rounded-xl hover:brightness-110 active:scale-95 transition-all">
+                New Internship
+            </button>
+<a class="flex items-center gap-md px-md py-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 md:ml-sidebar_width flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="w-full sticky top-0 z-40 flex justify-between items-center px-lg py-md bg-surface/50 backdrop-blur-xl border-b border-white/10 shadow-md">
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-sm bg-surface-container px-md py-base rounded-full border border-white/5">
+<span class="material-symbols-outlined text-primary text-body-md" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-64 placeholder:text-on-surface-variant" placeholder="Search projects..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary/10 transition-colors duration-200 relative">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary/10 transition-colors duration-200">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="help">help</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary/10 transition-colors duration-200">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span>
+</button>
+</div>
+<div class="h-8 w-px bg-white/10 mx-sm"></div>
+<div class="flex items-center gap-sm">
+<img alt="Administrator profile picture" class="w-8 h-8 rounded-full border border-primary/30" data-alt="A professional headshot of a senior administrator in a high-tech corporate office. He is wearing a modern charcoal blazer and has a confident, approachable expression. The lighting is soft and cinematic, with a blurred background of a sleek, glass-walled conference room and digital dashboards. The overall aesthetic is clean, professional, and corporate with a futuristic edge." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0b6Pq1rT8Wu14rwStG1DqoRM1QVu2QG8r5iu7-kbTiXnebZBxNZXabIjLjjtD2nTGVrZYaoYfNiPUmqbwSn8C3Jqrnh1OvXQqxeoKkqMuoB1x-zGZb8H5uSDCaih88NDXBYBTgOJbC_INTOfY4wSg-lPG_4Ku4Z_Gfl9hp6FE2homI41bIkENZlnoydZr96WasF8lWflrw4K2PZBOTfdFRBD2twUIUaEWW5STZEpY2uCl_fOnpOdsSH1-mbdCqSJoqKuhT_HRAvfL"/>
+</div>
+</div>
+</header>
+<!-- Canvas Content -->
+<div class="p-lg md:p-xl max-w-7xl mx-auto w-full">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-xl">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Active Projects</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Monitor and review ongoing internship cohort deliverables.</p>
+</div>
+<div class="flex gap-sm">
+<div class="flex items-center gap-xs bg-surface-container-high px-md py-sm rounded-lg border border-white/5">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-md text-label-md text-primary">12 Active</span>
+</div>
+<div class="flex items-center gap-xs bg-surface-container-high px-md py-sm rounded-lg border border-white/5">
+<span class="material-symbols-outlined text-tertiary-fixed text-sm" data-icon="schedule">schedule</span>
+<span class="font-label-md text-label-md text-on-surface-variant">2 Pending Reviews</span>
+</div>
+</div>
+</div>
+<!-- Bento-style Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Project Card 1: Main Feature -->
+<div class="lg:col-span-8 glass-card rounded-2xl p-lg flex flex-col gap-lg">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="cloud_done">cloud_done</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Nexus Cloud Migration</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Engineering Intern Cohort A</p>
+</div>
+</div>
+<span class="px-md py-base rounded-full bg-secondary-container/30 text-secondary font-label-md text-label-md border border-secondary/20">Phase 3: Deployment</span>
+</div>
+<div class="grid md:grid-cols-2 gap-xl">
+<div class="flex flex-col gap-md">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Progress</label>
+<div class="space-y-sm">
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface">Overall Completion</span>
+<span class="text-primary font-bold">78%</span>
+</div>
+<div class="h-2 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[78%] rounded-full shadow-[0_0_10px_rgba(179,197,255,0.5)]"></div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-md">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Team Members</label>
+<div class="flex -space-x-2">
+<img class="w-10 h-10 rounded-full border-2 border-surface shadow-md" data-alt="A candid, high-resolution portrait of a young male engineering student with short dark hair, wearing a casual navy hoodie. The setting is a brightly lit modern tech workspace with glowing screens and abstract digital art in the background. The lighting is cool-toned, emphasizing a clean, modern, professional atmosphere for a digital talent platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlQrV2S4mTDawGw1VZfoYbMlw2ZESTYwppqLaIr1xjCKWE2vxT7VSfRmo1CWBrUA_eDvNyVvzJz58vG53B_7SDoJbQSiUxpD5mAlYqZMh4iG9_KOmrKp0r7V-n3Gh3iK1HqY6srvhv95NgKx_KeX3z5BXNkN_lvgY4MCm1t2c3aUw8JU575zRVyMQ2BeZxPpsnSCXXRCS1jTaDlM8GAMG1hYKSsJiQMoox7-iCxAt1gVYfGEwF0yM-no66yZ0sEYgpw21F-f3C3fL5"/>
+<img class="w-10 h-10 rounded-full border-2 border-surface shadow-md" data-alt="A portrait of a smiling young woman with long wavy hair in a creative studio environment. She is wearing a modern mustard yellow sweater. The background is softly blurred, showing a high-end office with plants and warm ambient lighting. The visual style is premium, clean, and professional, reflecting a high-performance internship environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAD5QoIXYqDKqrpus-kOTkIHMRZ2zfu4egOqtYB2KoXnE8uE9y904tMupAddR6Ylr127SS0pdKQ0Be4c8z17FQ0wo8Vxc3oVU5L-CvLnx8Fb2RTN-DsXKgheciZ21ati5zoUFxHX1yL9Mqt648O5RJSuWkdqtVdCQ7bjVIyGTqfbHk3HRH6iqIbWOC1J_l3wHf_Ux7heWI5eUCd0_WYG8IPWQeRFsAIYW7U-bO-AoxAg-qsMh9JtcgnW7TAHaPC1mvdBeo0d--GnvNL"/>
+<img class="w-10 h-10 rounded-full border-2 border-surface shadow-md" data-alt="A sharp profile image of a young man with a modern haircut and light stubble, looking thoughtfully at a computer monitor. He is in a dark-mode styled office space with neon blue accents. The lighting is moody yet clear, emphasizing digital depth and sophistication, perfect for a modern SaaS dashboard interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM0zfiwRMJshy9NpUiqkReUBptWGKDlBjrlfSoiBpz9w4CDodtzTsdqH2p8F2MAnk_0KN4LhRXhTCn7gd3oLNmpoPHSRrRAQtr55ikWuRrB4Mu-HIaSzchxnnvXSXZVagwQ3BIC9RoNVCxRxIm0-K10yC9of5fYgtiMgdXIdMEp63fpTMVNFNq6WJsY9Rx-add1nr9TgJhAUCRazQ1ooBJ49lQnnMyU1NIPPKwHIUAejrAeSLWyFvz3pLphksRx-B_FSBj2BZuOqOd"/>
+<div class="w-10 h-10 rounded-full bg-surface-variant border-2 border-surface flex items-center justify-center text-on-surface-variant font-label-md text-label-md">+5</div>
+</div>
+</div>
+</div>
+<div class="mt-base flex flex-col gap-sm">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Recent Deliverables</label>
+<div class="flex flex-col gap-xs">
+<div class="flex items-center justify-between p-md bg-white/5 rounded-xl border border-white/5 hover:bg-white/10 transition-colors">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-tertiary" data-icon="description">description</span>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface">Infrastructure_v2_final.pdf</p>
+<p class="text-[10px] text-on-surface-variant">Submitted 2h ago by Sarah Jenkins</p>
+</div>
+</div>
+<button class="text-primary font-label-md text-label-md hover:underline">Review</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Project Card 2: Status Focused -->
+<div class="lg:col-span-4 glass-card rounded-2xl p-lg flex flex-col gap-lg">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-3xl" data-icon="palette">palette</span>
+</div>
+<span class="px-md py-base rounded-full bg-error-container/20 text-error font-label-md text-label-md border border-error/20">Blocked</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Brand System 2.0</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Design Intern Cohort B</p>
+</div>
+<div class="space-y-md">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="event">event</span>
+<div class="font-body-sm text-body-sm">
+<p class="text-on-surface-variant">Next Milestone</p>
+<p class="text-on-surface font-semibold">User Testing Feedback</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="flag">flag</span>
+<div class="font-body-sm text-body-sm">
+<p class="text-on-surface-variant">Due Date</p>
+<p class="text-error font-semibold">Overdue (2 Days)</p>
+</div>
+</div>
+</div>
+<div class="mt-auto">
+<div class="flex items-center justify-between mb-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">Submissions</span>
+<span class="font-label-md text-label-md text-on-surface">3/5</span>
+</div>
+<div class="flex gap-1 h-1.5">
+<div class="flex-1 bg-primary rounded-full"></div>
+<div class="flex-1 bg-primary rounded-full"></div>
+<div class="flex-1 bg-primary rounded-full"></div>
+<div class="flex-1 bg-surface-variant rounded-full"></div>
+<div class="flex-1 bg-surface-variant rounded-full"></div>
+</div>
+<button class="w-full mt-lg py-sm rounded-lg border border-primary/30 text-primary font-label-md text-label-md hover:bg-primary/5 transition-all">Send Reminder</button>
+</div>
+</div>
+<!-- Small Grid Items -->
+<div class="lg:col-span-4 glass-card rounded-2xl p-lg">
+<div class="flex items-center justify-between mb-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="terminal">terminal</span>
+<span class="text-on-surface-variant font-label-md text-label-md">82%</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-xs">API Overhaul</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">Backend Development Team</p>
+<div class="h-1.5 w-full bg-surface-variant rounded-full">
+<div class="h-full bg-secondary w-[82%] rounded-full"></div>
+</div>
+</div>
+<div class="lg:col-span-4 glass-card rounded-2xl p-lg">
+<div class="flex items-center justify-between mb-lg">
+<span class="material-symbols-outlined text-primary" data-icon="trending_up">trending_up</span>
+<span class="text-on-surface-variant font-label-md text-label-md">45%</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-xs">Growth Marketing</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">Sales &amp; Marketing Cohort</p>
+<div class="h-1.5 w-full bg-surface-variant rounded-full">
+<div class="h-full bg-primary w-[45%] rounded-full"></div>
+</div>
+</div>
+<div class="lg:col-span-4 glass-card rounded-2xl p-lg flex items-center justify-center border-dashed border-white/20 hover:bg-white/5 cursor-pointer">
+<div class="text-center group">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mx-auto mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="add">add</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant">Create New Project Template</p>
+</div>
+</div>
+</div>
+<!-- Review Queue (Transactional Area) -->
+<div class="mt-2xl">
+<div class="flex items-center justify-between mb-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface">Submission Review Queue</h3>
+<button class="text-primary font-label-md text-label-md flex items-center gap-xs">
+                        View All <span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<div class="glass-card rounded-2xl overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-highest border-b border-white/10">
+<tr>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Project / Task</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Intern</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Type</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5">
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-lg py-md">
+<p class="font-body-md text-body-md text-on-surface">Mobile Auth Integration</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Nexus Cloud Migration</p>
+</td>
+<td class="px-lg py-md flex items-center gap-sm">
+<img class="w-8 h-8 rounded-full border border-white/10" data-alt="A professional portrait of a young male software developer with a warm smile. He is wearing a simple grey t-shirt and is in a blurred office setting with plants and natural light. The mood is welcoming and energetic, reflecting the vibrant culture of a startup talent ecosystem." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0c1LIaaMLjFpD6bWL3bztsk7GG6lm7nlvQ0gs-Sy3QRB-YqyXkRKcFAvBUS2GLdjOkSvBEeYIYW3TesKxGJn0kYBUSqQ5vP1bG7QylmuvABiRYFEYjlm6Oa1wXkvanLThUgI69UDcJfSk7s9h_o6rJzme6pxCjNbqYKBxe6dB6n9lqk9wmAKqydzg0kpJuq5xmdHc1HczegTSu_1lXBwV7aDlWjJVlRO8Dypv67yUKV0UJQ2Gxy8R_U2k-1fTi2JAJOmiveRE3oTr"/>
+<span class="font-body-sm text-body-sm text-on-surface">Alex Rivera</span>
+</td>
+<td class="px-lg py-md">
+<span class="flex items-center gap-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-sm" data-icon="code">code</span> GitHub Pull Request
+                                    </span>
+</td>
+<td class="px-lg py-md">
+<div class="flex gap-sm">
+<button class="px-md py-base bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:brightness-110">Approve</button>
+<button class="px-md py-base border border-white/10 text-on-surface rounded-lg font-label-md text-label-md hover:bg-white/5">Feedback</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-lg py-md">
+<p class="font-body-md text-body-md text-on-surface">Accessibility Audit</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Brand System 2.0</p>
+</td>
+<td class="px-lg py-md flex items-center gap-sm">
+<img class="w-8 h-8 rounded-full border border-white/10" data-alt="A portrait of a young female designer with glasses, looking focused and creative. She has her hair tied back and is wearing a stylish minimal sweater. The background is a clean, modern design studio with white walls and artistic sketches. The overall aesthetic is professional, clear, and focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP4uztyR17iAOygND4BGqzJC6k8qcIzrqNad2oxfoJNA64eOGFkAwb6Wzx-yaPrHygIIsnnxs9xhgyAjeYyzlVleHqH6Vj9HYkurxssTERLC4FqfYsdNH3GHhPfB9p4qZwuMbv5-eRKMShr9DqirM8PUffhzp5Snt4ZLmN5n1JEgQDXCZK_TdH_W_Khc506swGo-Mm7oqwlME0zLED7FhAUvqqoiIIat5kY1ksx84et0g3bq3dmM6YH44_pOiusOYu39PqaODpodcB"/>
+<span class="font-body-sm text-body-sm text-on-surface">Maya Chen</span>
+</td>
+<td class="px-lg py-md">
+<span class="flex items-center gap-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-sm" data-icon="table_chart">table_chart</span> CSV Report
+                                    </span>
+</td>
+<td class="px-lg py-md">
+<div class="flex gap-sm">
+<button class="px-md py-base bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:brightness-110">Approve</button>
+<button class="px-md py-base border border-white/10 text-on-surface rounded-lg font-label-md text-label-md hover:bg-white/5">Feedback</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button - suppressed on management page based on rules, but included if primary action is needed -->
+<!-- (Suppressed for high-level management view as per relevance check) -->
+<script>
+        // Micro-interactions and subtle effects
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                // Background brightness subtle increase
+                card.style.backgroundColor = 'rgba(23, 31, 51, 0.6)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.backgroundColor = 'rgba(23, 31, 51, 0.4)';
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('border-primary/50');
+            searchInput.parentElement.classList.add('ring-2');
+            searchInput.parentElement.classList.add('ring-primary/20');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('border-primary/50');
+            searchInput.parentElement.classList.remove('ring-2');
+            searchInput.parentElement.classList.remove('ring-primary/20');
+        });
+    </script>
+</body></html>

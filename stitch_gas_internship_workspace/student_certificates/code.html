@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Certificates | Internship Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card:hover {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transform: translateY(-4px);
+        }
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            overflow-x: hidden;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(179, 197, 255, 0.2);
+            border-radius: 10px;
+        }
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#0b1326",
+                      "surface-container-highest": "#2d3449",
+                      "primary-fixed-dim": "#b3c5ff",
+                      "on-surface-variant": "#c2c6d8",
+                      "surface-variant": "#2d3449",
+                      "surface": "#0b1326",
+                      "inverse-surface": "#dae2fd",
+                      "on-tertiary": "#5d1900",
+                      "on-primary-container": "#f8f7ff",
+                      "surface-container-low": "#131b2e",
+                      "on-tertiary-fixed": "#390c00",
+                      "on-background": "#dae2fd",
+                      "on-primary": "#002b75",
+                      "on-secondary-fixed": "#07006c",
+                      "on-primary-fixed": "#001849",
+                      "primary": "#b3c5ff",
+                      "surface-container": "#171f33",
+                      "on-error-container": "#ffdad6",
+                      "tertiary": "#ffb59d",
+                      "on-secondary-fixed-variant": "#2f2ebe",
+                      "tertiary-fixed": "#ffdbd0",
+                      "secondary-container": "#3131c0",
+                      "on-secondary-container": "#b0b2ff",
+                      "on-error": "#690005",
+                      "on-tertiary-fixed-variant": "#832600",
+                      "outline": "#8c90a1",
+                      "secondary-fixed-dim": "#c0c1ff",
+                      "error": "#ffb4ab",
+                      "on-secondary": "#1000a9",
+                      "inverse-on-surface": "#283044",
+                      "outline-variant": "#424656",
+                      "secondary": "#c0c1ff",
+                      "inverse-primary": "#0054d6",
+                      "surface-container-lowest": "#060e20",
+                      "surface-tint": "#b3c5ff",
+                      "tertiary-fixed-dim": "#ffb59d",
+                      "primary-fixed": "#dae1ff",
+                      "surface-container-high": "#222a3d",
+                      "primary-container": "#0066ff",
+                      "on-surface": "#dae2fd",
+                      "secondary-fixed": "#e1e0ff",
+                      "on-primary-fixed-variant": "#003fa4",
+                      "tertiary-container": "#cc4204",
+                      "on-tertiary-container": "#fff6f4",
+                      "error-container": "#93000a",
+                      "background": "#0b1326",
+                      "surface-bright": "#31394d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "2xl": "64px",
+                      "xl": "40px",
+                      "sidebar_width": "260px",
+                      "sm": "8px",
+                      "base": "4px",
+                      "gutter": "24px",
+                      "xs": "4px",
+                      "md": "16px",
+                      "lg": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "display-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md custom-scrollbar">
+<!-- Side Navigation Bar -->
+<aside class="fixed left-0 top-0 h-full w-sidebar_width bg-surface-container/60 backdrop-blur-xl border-r border-white/10 shadow-2xl z-50 hidden md:flex flex-col py-lg">
+<div class="px-lg mb-2xl">
+<h1 class="font-headline-md text-headline-md text-primary font-black">InternConnect</h1>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-70">Enterprise Portal</p>
+</div>
+<nav class="flex-1 flex flex-col gap-base">
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+<span class="font-label-md text-label-md">Projects</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-label-md text-label-md">Tasks</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-md text-label-md">Attendance</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="video_chat">video_chat</span>
+<span class="font-label-md text-label-md">Meetings</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="folder">folder</span>
+<span class="font-label-md text-label-md">Files</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-primary bg-primary/10 border-l-4 border-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-md text-label-md">Certificates</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-lg">
+<button class="w-full bg-primary-container text-on-primary-container py-md rounded-xl font-label-md text-label-md shadow-lg shadow-primary-container/20 hover:brightness-110 active:scale-95 transition-all">
+                View Internship
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-0 md:ml-sidebar_width min-h-screen">
+<!-- Top App Bar -->
+<header class="w-full sticky top-0 z-40 bg-surface/80 backdrop-blur-md border-b border-white/10 shadow-sm flex items-center justify-between px-lg py-sm">
+<div class="flex items-center gap-md">
+<button class="md:hidden p-sm rounded-full hover:bg-surface-variant/50">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-md flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+</div>
+<input class="bg-surface-container-low border-none rounded-full pl-xl pr-md py-xs text-body-sm w-64 focus:ring-2 focus:ring-primary/50 transition-all outline-none" placeholder="Search certificates..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-md">
+<button class="p-sm rounded-full hover:bg-surface-variant/50 text-on-surface-variant relative cursor-pointer active:scale-95 transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="p-sm rounded-full hover:bg-surface-variant/50 text-on-surface-variant cursor-pointer active:scale-95 transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+</div>
+<div class="flex items-center gap-sm">
+<img alt="User profile avatar" class="w-8 h-8 rounded-full border border-primary/30" data-alt="Close-up professional portrait of a young male software developer in a modern dark-lit office setting. He is wearing a sleek navy blue hoodie and has a confident, slight smile. The background is softly blurred with subtle bokeh from computer screens and ambient tech lighting, using deep blues and cool tones to match the professional portal aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtL49JprVXppci6pap41OhJDlx3boYFoSuIiJGgniM-Zygqa6ETnTuXhH1gGEF4quhtCUPriHvu5L_nKsquit6g9xreeuPIIBZXj0aOQWpaOzs3ufawZnOHR6at5_HZLnSG6LibEInNp36PYfQpZEMvmv0tN75Ou_bDihcu3EiFN8PquW7ZPAW9jJYQbN5zr0Qgd4Ow9f5RT37t_dDcyQDAG9QnVmeXrYVKhy-NByuv1zSR-V_QMl-15E7iRq7Dr9Ws2703O0EbgRl"/>
+<span class="hidden lg:block font-label-md text-label-md text-on-surface">Alex Rivera</span>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<div class="p-lg md:p-xl max-w-7xl mx-auto">
+<!-- Hero Title -->
+<div class="mb-2xl">
+<h2 class="font-display-lg text-display-lg text-on-surface mb-xs">Your Achievements</h2>
+<p class="text-on-surface-variant font-body-md max-w-2xl">Track your progress and access your earned professional credentials. These certificates are verified on the blockchain for permanent validity.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Certificate Gallery (Left Column) -->
+<div class="lg:col-span-4 space-y-lg">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-primary">Earned</h3>
+<span class="px-md py-xs bg-primary/10 text-primary rounded-full text-label-md font-bold">4 TOTAL</span>
+</div>
+<div class="space-y-md overflow-y-auto max-h-[716px] pr-sm custom-scrollbar">
+<!-- Certificate Card 1 -->
+<div class="glass-card rounded-xl p-md cursor-pointer transition-all active:scale-[0.98] border-l-4 border-primary bg-primary/5" onclick="selectCert(1)">
+<div class="flex items-start gap-md">
+<div class="w-16 h-12 rounded bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<img alt="Certificate Preview" class="w-full h-full object-cover" data-alt="A small, focused preview thumbnail of a professional internship certificate. The design features elegant gold accents, clean dark typography, and a minimalist digital seal on a deep charcoal background. The mood is highly professional, academic, and modern, reflecting an elite corporate achievement." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmFUCynkQpmEKA7wBRHXbEMJ0QgKSyfWwQEliyz4PjEMHl-j2Ddb8m4t54bkomgNHGObczG4g1v40HszIXRFZlMhmgIvse0QRXy139iI5KHEMRuGhX8kj3GJdaNAKdfkxa6n66Gnu6cl7bnDg3okxrM3DWt_zzqse4j8TTSV5A9fOlqi2Qd8O0Hbw_imjqu15SDr6uXhCjNFtIKX_yq9A74vxIV0QVbMrQMeb1O4OyyK22vjYHenuc5boQVyQY1tEquYvl-x3e0F41"/>
+</div>
+<div class="flex-1">
+<p class="text-label-md text-primary font-bold uppercase tracking-wider mb-xs">Active Certificate</p>
+<h4 class="font-headline-md text-body-md text-on-surface font-semibold">UI/UX Design Masterclass</h4>
+<p class="text-label-md text-on-surface-variant mt-xs">Completed Oct 24, 2023</p>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<!-- Certificate Card 2 -->
+<div class="glass-card rounded-xl p-md cursor-pointer transition-all active:scale-[0.98]" onclick="selectCert(2)">
+<div class="flex items-start gap-md">
+<div class="w-16 h-12 rounded bg-surface-container-highest flex items-center justify-center overflow-hidden opacity-60">
+<img alt="Certificate Preview" class="w-full h-full object-cover" data-alt="A professional preview of a technical certification document. It highlights a structured layout with geometric patterns in deep blue and silver. The visual language conveys high-tech proficiency and software engineering excellence. The lighting is soft but precise, emphasizing the prestige of the credential." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmHMcqhuZCCuptHnncSfnEObgq-DRoqnwlnqWcWPnMYUIb-1auij7caaNTmL8dELmz-UMVc4ZOPmhjjGqKyJxXICTGETilDog4bj7NZnJP0eXEUSQSzHuj4uUdJnV20J0B5yxUjeZZeTJrP6ag9HIfz3reKMrY4b1tmdRDLxDG5I4HwNXw5jrB08PVJDm61F0olij7FHqrX5DLWry5zxXNQBwd2yjhHuA4--A2bWt9wHhp324jdmWabB4H4PTIPCBdOPGIPls7d3yW"/>
+</div>
+<div class="flex-1">
+<h4 class="font-headline-md text-body-md text-on-surface font-semibold">Frontend Architecture</h4>
+<p class="text-label-md text-on-surface-variant mt-xs">Completed Aug 12, 2023</p>
+</div>
+</div>
+</div>
+<!-- Certificate Card 3 -->
+<div class="glass-card rounded-xl p-md cursor-pointer transition-all active:scale-[0.98]" onclick="selectCert(3)">
+<div class="flex items-start gap-md">
+<div class="w-16 h-12 rounded bg-surface-container-highest flex items-center justify-center overflow-hidden opacity-60">
+<img alt="Certificate Preview" class="w-full h-full object-cover" data-alt="A clean, minimalist certificate thumbnail featuring a bright electric blue border on a dark background. It shows abstract data visualization patterns representing analytics and product management mastery. The style is sharp, energetic, and corporate-tech focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9o9kLCrQETjA99ggweIX6DNIJHWS8_fehAbtrNReBZhj_3Wr6o-GUYQ7clFMwFzLmxWgpnpe0ESMffV_8CTJhIC8mh6f9KkQUxcGuPkLq7lJQ5_xbhez49ST27cUPxNtsGgkbmRdSieD-yt-u9FLzPwPGTbSObRnbFSb55KT4MXX7XpSPJPSaEaASmOHTuX-VxeDAI6kds7egHF3cGeMFsoEq5PnaiUXYkelAy119Zj-ktfNiUTOq85ISQMCeo0MHE-mcVsb8RPkH"/>
+</div>
+<div class="flex-1">
+<h4 class="font-headline-md text-body-md text-on-surface font-semibold">Product Management 101</h4>
+<p class="text-label-md text-on-surface-variant mt-xs">Completed May 05, 2023</p>
+</div>
+</div>
+</div>
+<!-- Certificate Card 4 -->
+<div class="glass-card rounded-xl p-md cursor-pointer transition-all active:scale-[0.98]" onclick="selectCert(4)">
+<div class="flex items-start gap-md">
+<div class="w-16 h-12 rounded bg-surface-container-highest flex items-center justify-center overflow-hidden opacity-60">
+<img alt="Certificate Preview" class="w-full h-full object-cover" data-alt="A preview image of a certificate of excellence. The design uses traditional serif fonts paired with modern glassmorphic elements and a vibrant primary blue glow. It represents leadership and soft skills achievement in an internship environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAR-xvWt8CQEKv1ZErOzH9kSGyHhzXXyaGlMpXNu0OhTxwzJjdMZKmfRk7pG7_n2fs-_MLZjCGTgbixYwmkp-aJOaJm5ebMHmVEfmyMjFZ1bC5maOpLK_8RNYVl8GXsmB2o666-Ak6OPa7yDcqugAd7u1tQg9_cg9Bg82LgM00-Mdg5b9IzcRnOAOemW7aow6zF7IB_g7GSVd0VqZv4Ng_KuBc32rA969RRHmqFdZ6EegdSTqZ9ao7G2OALKQ32yGVk1if9pLfpQEAc"/>
+</div>
+<div class="flex-1">
+<h4 class="font-headline-md text-body-md text-on-surface font-semibold">Agile Leadership</h4>
+<p class="text-label-md text-on-surface-variant mt-xs">Completed Feb 18, 2023</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed Preview (Right Column) -->
+<div class="lg:col-span-8">
+<div class="glass-card rounded-2xl overflow-hidden relative group">
+<!-- Toolbar -->
+<div class="absolute top-lg right-lg z-10 flex gap-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-surface-bright/90 backdrop-blur-md text-on-surface px-md py-sm rounded-lg flex items-center gap-xs hover:bg-primary hover:text-on-primary transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+<span class="font-label-md">PDF</span>
+</button>
+<button class="bg-surface-bright/90 backdrop-blur-md text-on-surface px-md py-sm rounded-lg flex items-center gap-xs hover:bg-primary hover:text-on-primary transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]" data-icon="print">print</span>
+<span class="font-label-md">Print</span>
+</button>
+<button class="bg-surface-bright/90 backdrop-blur-md text-on-surface p-sm rounded-lg hover:bg-error/20 hover:text-error transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
+</button>
+</div>
+<!-- Certificate Document Visual -->
+<div class="aspect-[1.414/1] w-full bg-surface-container-highest relative flex flex-col items-center justify-center p-2xl overflow-hidden" id="cert-display">
+<!-- Background Pattern/Effect -->
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary/5"></div>
+<div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none" style="background-image: radial-gradient(#b3c5ff 0.5px, transparent 0.5px); background-size: 24px 24px;"></div>
+<!-- Document Canvas -->
+<div class="relative w-full h-full bg-surface-container-low border-[12px] border-surface-container shadow-2xl rounded flex flex-col p-xl items-center text-center">
+<!-- Logo/Header -->
+<div class="mb-lg">
+<h1 class="font-headline-md text-headline-md text-primary font-black">GAS INTERNSHIPS</h1>
+<p class="text-label-md uppercase tracking-[0.3em] text-on-surface-variant font-bold mt-xs">Global Academy of Sciences</p>
+</div>
+<!-- Title Section -->
+<div class="mt-xl">
+<p class="font-label-md text-on-surface-variant tracking-widest uppercase mb-md">Certificate of Completion</p>
+<h2 class="font-display-lg text-display-lg text-on-surface my-md italic font-light" id="main-student-name">Alex Rivera</h2>
+<div class="w-16 h-px bg-primary/50 mx-auto my-md"></div>
+<p class="max-w-lg mx-auto font-body-md text-on-surface-variant leading-relaxed">
+                                        Has successfully completed the intensive 12-week professional internship program in 
+                                        <span class="text-primary font-bold" id="main-domain">UI/UX Design Masterclass</span>.
+                                        Demonstrating exceptional proficiency in user research, visual systems, and interaction design.
+                                    </p>
+</div>
+<!-- Signatures & QR Section -->
+<div class="mt-auto w-full flex justify-between items-end">
+<!-- QR Verification -->
+<div class="flex flex-col items-center gap-sm">
+<div class="w-24 h-24 bg-white p-base rounded shadow-inner">
+<img alt="Verification QR Code" class="w-full h-full object-contain mix-blend-multiply" data-alt="A sharp, high-contrast QR code generated for blockchain verification. The code is centered on a clean white background with a subtle blue border. It represents the modern digital security and authenticity layer of the internship portal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgA7TjOSa0n3AIh-CZVvzTxIklH5V4runzDWKWE0K93FfCNSiH34qsHM4RJNEDERnwqdPkiBJlVWla5sygZy6CsYsWTqvZvYN77Rl7qw-zvFKWkgAaUBUIW73D-GD_iDO5ffoDs68LIsmEWPtVCscZUX86p55PTXsTZe6QQ-wA-qt6tvoqKmMZ2wYufxUppJ7xVTrH9QMF-0wiDpkDYB6oeufx4sEFMUmlYmGbLGdwIDo6_aC4joG3e7d-5R1GqOENv8RudFDw9qVY"/>
+</div>
+<p class="text-[10px] text-on-surface-variant opacity-60 font-mono">ID: GAS-UX-2023-4491</p>
+</div>
+<!-- Signature 1 -->
+<div class="flex flex-col items-center">
+<div class="h-12 w-40 border-b border-on-surface-variant/30 relative flex items-center justify-center">
+<span class="font-serif italic text-xl opacity-80 text-on-surface select-none">Sarah Chen</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-xs font-bold uppercase tracking-wider">Dean of Academy</p>
+</div>
+<!-- Signature 2 -->
+<div class="flex flex-col items-center">
+<div class="h-12 w-40 border-b border-on-surface-variant/30 relative flex items-center justify-center">
+<span class="font-serif italic text-xl opacity-80 text-on-surface select-none">Marcus Thorne</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-xs font-bold uppercase tracking-wider">Program Director</p>
+</div>
+</div>
+<!-- Seal -->
+<div class="absolute top-xl right-xl">
+<div class="w-20 h-20 rounded-full border-4 border-primary/20 flex items-center justify-center relative">
+<div class="w-16 h-16 rounded-full border-2 border-primary/40 animate-pulse-soft flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<svg class="absolute inset-0 w-full h-full -rotate-45" viewbox="0 0 100 100">
+<path d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none" id="circlePath"></path>
+<text class="text-[8px] fill-primary/40 uppercase tracking-widest font-bold">
+<textpath href="#circlePath">OFFICIAL SEAL • VERIFIED CREDENTIAL •</textpath>
+</text>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Meta Details -->
+<div class="mt-lg grid grid-cols-1 md:grid-cols-3 gap-md">
+<div class="glass-card rounded-xl p-md">
+<p class="text-label-md text-on-surface-variant mb-xs">Issued On</p>
+<p class="font-headline-md text-body-md text-on-surface font-semibold">October 24, 2023</p>
+</div>
+<div class="glass-card rounded-xl p-md">
+<p class="text-label-md text-on-surface-variant mb-xs">Credential ID</p>
+<p class="font-headline-md text-body-md text-on-surface font-semibold uppercase">GAS-UX-2023-4491</p>
+</div>
+<div class="glass-card rounded-xl p-md">
+<p class="text-label-md text-on-surface-variant mb-xs">Skills Verified</p>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-primary/10 text-primary text-[10px] px-sm py-base rounded uppercase font-bold">Research</span>
+<span class="bg-primary/10 text-primary text-[10px] px-sm py-base rounded uppercase font-bold">Figma</span>
+<span class="bg-primary/10 text-primary text-[10px] px-sm py-base rounded uppercase font-bold">Visual</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        function selectCert(id) {
+            const certs = {
+                1: { title: "UI/UX Design Masterclass", date: "Oct 24, 2023", id: "GAS-UX-2023-4491", skills: ["Research", "Figma", "Visual"] },
+                2: { title: "Frontend Architecture", date: "Aug 12, 2023", id: "GAS-FE-2023-1120", skills: ["React", "Performance", "Testing"] },
+                3: { title: "Product Management 101", date: "May 05, 2023", id: "GAS-PM-2023-8821", skills: ["Agile", "Strategy", "Backlog"] },
+                4: { title: "Agile Leadership", date: "Feb 18, 2023", id: "GAS-LD-2023-0052", skills: ["Scrum", "Empathy", "Teamwork"] }
+            };
+
+            const data = certs[id];
+            
+            // Update Preview Text
+            document.getElementById('main-domain').innerText = data.title;
+            document.querySelector('.font-mono').innerText = `ID: ${data.id}`;
+            
+            // Visual feedback on card selection
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach((card, index) => {
+                // Skip the detail section cards
+                if(index < 4) {
+                    card.classList.remove('border-l-4', 'border-primary', 'bg-primary/5');
+                    card.querySelector('p')?.classList.remove('text-primary');
+                    card.querySelector('p')?.classList.add('text-on-surface-variant');
+                }
+            });
+            
+            const selectedCard = event.currentTarget;
+            selectedCard.classList.add('border-l-4', 'border-primary', 'bg-primary/5');
+            
+            // Transition effect for display
+            const display = document.getElementById('cert-display');
+            display.style.opacity = '0.5';
+            display.style.transform = 'scale(0.99)';
+            setTimeout(() => {
+                display.style.opacity = '1';
+                display.style.transform = 'scale(1)';
+            }, 100);
+        }
+    </script>
+</body></html>

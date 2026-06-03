@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Files &amp; Repository | Internship Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#0b1326",
+                    "surface-container-highest": "#2d3449",
+                    "primary-fixed-dim": "#b3c5ff",
+                    "on-surface-variant": "#c2c6d8",
+                    "surface-variant": "#2d3449",
+                    "surface": "#0b1326",
+                    "inverse-surface": "#dae2fd",
+                    "on-tertiary": "#5d1900",
+                    "on-primary-container": "#f8f7ff",
+                    "surface-container-low": "#131b2e",
+                    "on-tertiary-fixed": "#390c00",
+                    "on-background": "#dae2fd",
+                    "on-primary": "#002b75",
+                    "on-secondary-fixed": "#07006c",
+                    "on-primary-fixed": "#001849",
+                    "primary": "#b3c5ff",
+                    "surface-container": "#171f33",
+                    "on-error-container": "#ffdad6",
+                    "tertiary": "#ffb59d",
+                    "on-secondary-fixed-variant": "#2f2ebe",
+                    "tertiary-fixed": "#ffdbd0",
+                    "secondary-container": "#3131c0",
+                    "on-secondary-container": "#b0b2ff",
+                    "on-error": "#690005",
+                    "on-tertiary-fixed-variant": "#832600",
+                    "outline": "#8c90a1",
+                    "secondary-fixed-dim": "#c0c1ff",
+                    "error": "#ffb4ab",
+                    "on-secondary": "#1000a9",
+                    "inverse-on-surface": "#283044",
+                    "outline-variant": "#424656",
+                    "secondary": "#c0c1ff",
+                    "inverse-primary": "#0054d6",
+                    "surface-container-lowest": "#060e20",
+                    "surface-tint": "#b3c5ff",
+                    "tertiary-fixed-dim": "#ffb59d",
+                    "primary-fixed": "#dae1ff",
+                    "surface-container-high": "#222a3d",
+                    "primary-container": "#0066ff",
+                    "on-surface": "#dae2fd",
+                    "secondary-fixed": "#e1e0ff",
+                    "on-primary-fixed-variant": "#003fa4",
+                    "tertiary-container": "#cc4204",
+                    "on-tertiary-container": "#fff6f4",
+                    "error-container": "#93000a",
+                    "background": "#0b1326",
+                    "surface-bright": "#31394d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "2xl": "64px",
+                    "xl": "40px",
+                    "sidebar_width": "260px",
+                    "sm": "8px",
+                    "base": "4px",
+                    "gutter": "24px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.2s ease-in-out;
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-4px);
+            border-color: rgba(179, 197, 255, 0.3);
+        }
+        .sidebar-blur {
+            background: rgba(23, 31, 51, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        .upload-dashed {
+            background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='12' ry='12' stroke='%23B3C5FFFF' stroke-width='2' stroke-dasharray='12%2c 12' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+            border-radius: 12px;
+        }
+        .progress-gradient {
+            background: linear-gradient(90deg, #0066ff, #b3c5ff);
+        }
+    </style>
+</head>
+<body class="dark bg-background text-on-background">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-sidebar_width sidebar-blur border-r border-white/10 flex flex-col py-lg z-50">
+<div class="px-lg mb-2xl">
+<h1 class="font-headline-md text-headline-md text-primary font-black tracking-tighter">InternConnect</h1>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-70">Enterprise Portal</p>
+</div>
+<nav class="flex-grow space-y-base">
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">work</span>
+<span class="font-label-md text-label-md">Projects</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-md text-label-md">Tasks</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-primary bg-primary/10 border-l-4 border-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">folder</span>
+<span class="font-label-md text-label-md">Files</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">video_chat</span>
+<span class="font-label-md text-label-md">Meetings</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">verified</span>
+<span class="font-label-md text-label-md">Certificates</span>
+</a>
+<a class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="px-lg mt-auto">
+<button class="w-full py-md bg-primary-container text-on-primary-container font-label-md text-label-md rounded-xl shadow-lg hover:brightness-110 active:scale-95 transition-all">
+                View Internship
+            </button>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-sidebar_width h-20 bg-surface/80 backdrop-blur-md border-b border-white/10 flex items-center justify-between px-lg z-40">
+<div class="flex items-center gap-lg flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border border-white/10 rounded-full py-sm pl-2xl pr-md text-body-sm focus:outline-none focus:border-primary transition-all" placeholder="Search repository..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-sm text-on-surface-variant hover:bg-surface-variant/50 rounded-full transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-sm text-on-surface-variant hover:bg-surface-variant/50 rounded-full transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-10 w-10 rounded-full bg-primary/20 border border-primary/40 overflow-hidden ml-md">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A close-up high-resolution portrait of a young professional male intern with a confident and friendly expression. He is photographed against a soft-focus office background with cool blue and grey tones. The lighting is bright and modern, highlighting clear skin and sharp features, consistent with a premium corporate management software interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsz-15M3HfCQdVBjTV-Rvw8_xxNI-WiHSpbUkx0L7Jc_Jv5Mk3kGCGfs8zke3CqOwM7d9V7T4IZDCUhzgwR4hWi_r5yzmAfPCfoABakhTNm_XTNxwu3466tJLrLFZfI3jhg_8Uy5hU-mL-4iPdz8MPzT-GXHiCTmkEq3r0wQBBuCbiSFh4mN1Zv5RFWYjLQ_W-uRwBUJV4flYKXw-STXRn_k8Xrlz9xf994XhRToHXBT7jBC8lgFa4DhMuTsxDAnOLzAdmktlkVJ3d"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-sidebar_width pt-20 p-xl min-h-screen">
+<div class="max-w-7xl mx-auto space-y-xl">
+<!-- Page Header -->
+<div class="flex items-end justify-between">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Repository</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage and organize your internship deliverables</p>
+</div>
+<div class="flex gap-md">
+<div class="glass-card px-md py-sm rounded-xl flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-body-md">cloud_done</span>
+<span class="font-label-md text-label-md">1.2 GB / 5 GB Used</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid Section -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Upload Zone -->
+<div class="col-span-12 lg:col-span-8">
+<div class="glass-card p-lg rounded-2xl h-full flex flex-col">
+<div class="flex items-center justify-between mb-lg">
+<h3 class="font-headline-md text-headline-md">Quick Upload</h3>
+<span class="material-symbols-outlined text-primary">cloud_upload</span>
+</div>
+<div class="upload-dashed flex-grow flex flex-col items-center justify-center p-2xl text-center group cursor-pointer hover:bg-primary/5 transition-all">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-[32px]">upload_file</span>
+</div>
+<p class="font-body-lg text-body-lg mb-xs">Drag and drop files here</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Support for PDF, DOCX, ZIP, and PNG (Max 50MB)</p>
+<button class="mt-lg px-xl py-sm bg-primary/20 border border-primary/30 text-primary rounded-xl font-label-md text-label-md hover:bg-primary/30 transition-all">
+                                Browse Files
+                            </button>
+</div>
+</div>
+</div>
+<!-- Active Uploads -->
+<div class="col-span-12 lg:col-span-4">
+<div class="glass-card p-lg rounded-2xl h-full">
+<h3 class="font-headline-md text-headline-md mb-lg">Active Transfers</h3>
+<div class="space-y-lg">
+<div class="space-y-sm">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md truncate">Project_Final_v2.zip</span>
+<span class="font-label-md text-label-md text-primary">72%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full progress-gradient w-[72%] rounded-full shadow-[0_0_10px_rgba(0,102,255,0.5)]"></div>
+</div>
+</div>
+<div class="space-y-sm">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md truncate">Presentation_Deck.pdf</span>
+<span class="font-label-md text-label-md text-primary">45%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full progress-gradient w-[45%] rounded-full shadow-[0_0_10px_rgba(0,102,255,0.5)]"></div>
+</div>
+</div>
+<div class="pt-md border-t border-white/5 flex flex-col items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-on-surface-variant text-body-lg opacity-30">history</span>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-50">View complete history</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Filter & Categories -->
+<div class="col-span-12">
+<div class="flex items-center gap-md overflow-x-auto pb-sm no-scrollbar">
+<button class="bg-primary text-on-primary px-lg py-sm rounded-full font-label-md text-label-md flex items-center gap-sm">
+                            All Files
+                        </button>
+<button class="glass-card px-lg py-sm rounded-full font-label-md text-label-md text-on-surface-variant flex items-center gap-sm hover:text-on-surface">
+<span class="material-symbols-outlined text-body-sm">description</span>
+                            Documents
+                        </button>
+<button class="glass-card px-lg py-sm rounded-full font-label-md text-label-md text-on-surface-variant flex items-center gap-sm hover:text-on-surface">
+<span class="material-symbols-outlined text-body-sm">image</span>
+                            Images
+                        </button>
+<button class="glass-card px-lg py-sm rounded-full font-label-md text-label-md text-on-surface-variant flex items-center gap-sm hover:text-on-surface">
+<span class="material-symbols-outlined text-body-sm">code</span>
+                            Source Code
+                        </button>
+<button class="glass-card px-lg py-sm rounded-full font-label-md text-label-md text-on-surface-variant flex items-center gap-sm hover:text-on-surface">
+<span class="material-symbols-outlined text-body-sm">inventory_2</span>
+                            Archives
+                        </button>
+<div class="ml-auto flex items-center gap-sm">
+<button class="p-sm glass-card rounded-lg text-primary">
+<span class="material-symbols-outlined text-body-md">grid_view</span>
+</button>
+<button class="p-sm glass-card rounded-lg text-on-surface-variant opacity-50">
+<span class="material-symbols-outlined text-body-md">view_list</span>
+</button>
+</div>
+</div>
+</div>
+<!-- File Grid -->
+<!-- Item 1: Code -->
+<div class="col-span-12 md:col-span-4 lg:col-span-3">
+<div class="glass-card p-md rounded-2xl flex flex-col gap-md">
+<div class="h-40 rounded-xl bg-surface-container-high overflow-hidden relative group">
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-5xl text-primary opacity-20">terminal</span>
+</div>
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-md">
+<button class="w-10 h-10 rounded-full bg-surface-dim border border-white/20 flex items-center justify-center text-primary shadow-xl">
+<span class="material-symbols-outlined text-body-md">visibility</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-dim border border-white/20 flex items-center justify-center text-primary shadow-xl">
+<span class="material-symbols-outlined text-body-md">download</span>
+</button>
+</div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary mb-xs">SOURCE CODE</p>
+<h4 class="font-body-md text-body-md font-bold truncate">api_integration_module.py</h4>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-60">12 KB • 2 hours ago</p>
+</div>
+</div>
+</div>
+<!-- Item 2: Image -->
+<div class="col-span-12 md:col-span-4 lg:col-span-3">
+<div class="glass-card p-md rounded-2xl flex flex-col gap-md">
+<div class="h-40 rounded-xl overflow-hidden relative group">
+<img alt="Analytics Dashboard Preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A futuristic and sleek data analytics dashboard visualization shown on a high-end digital monitor. The display features vibrant glowing graphs, neon blue and violet charts, and interconnected network diagrams against a dark, deep-space background. The image has a cinematic quality with subtle lens flares and a shallow depth of field, reflecting a professional software development environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6BLQ9PSldsYpvlRoDKhVmQWa64oUMWX_9waNY8sHzMT_t8VlDtEkK5lm2E4rr7bT0yCOr40-OF_Fau4QFJfLzIezZEp3I3pQPcF27xwsCxDeRVjsLYNPh1jVbqms5IGdGIABRIhPMCRuCex_VknDo9O5RLap0KdKGKelzIS_PWPgzgAgv90tDL1FY7TQAQ6K1W427wwOGRduQhgoHnawhBLl58IfzAmrdfSgdxSRfNB2diEZS9CPIAwKSUvHiqoTb5hFYEN7w0iTt"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-md backdrop-blur-sm">
+<button class="w-10 h-10 rounded-full bg-surface-dim border border-white/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-body-md">visibility</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-dim border border-white/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-body-md">download</span>
+</button>
+</div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-tertiary mb-xs">IMAGE</p>
+<h4 class="font-body-md text-body-md font-bold truncate">dashboard_mockup_v1.png</h4>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-60">4.2 MB • Yesterday</p>
+</div>
+</div>
+</div>
+<!-- Item 3: Document -->
+<div class="col-span-12 md:col-span-4 lg:col-span-3">
+<div class="glass-card p-md rounded-2xl flex flex-col gap-md">
+<div class="h-40 rounded-xl bg-surface-container-high overflow-hidden relative group">
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-5xl text-on-secondary-container opacity-20">article</span>
+</div>
+<div class="absolute inset-0 bg-secondary/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-md">
+<button class="w-10 h-10 rounded-full bg-surface-dim border border-white/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-body-md">visibility</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-dim border border-white/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-body-md">download</span>
+</button>
+</div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-secondary mb-xs">DOCUMENT</p>
+<h4 class="font-body-md text-body-md font-bold truncate">Internship_Report_W4.pdf</h4>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-60">840 KB • Oct 12, 2023</p>
+</div>
+</div>
+</div>
+<!-- Item 4: Zip -->
+<div class="col-span-12 md:col-span-4 lg:col-span-3">
+<div class="glass-card p-md rounded-2xl flex flex-col gap-md">
+<div class="h-40 rounded-xl bg-surface-container-high overflow-hidden relative group">
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-5xl text-error opacity-20">inventory_2</span>
+</div>
+<div class="absolute inset-0 bg-error/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-md">
+<button class="w-10 h-10 rounded-full bg-surface-dim border border-white/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-body-md">visibility</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-dim border border-white/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-body-md">download</span>
+</button>
+</div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-error mb-xs">ARCHIVE</p>
+<h4 class="font-body-md text-body-md font-bold truncate">final_assets_package.zip</h4>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-60">128 MB • 3 days ago</p>
+</div>
+</div>
+</div>
+<!-- Item 5: Code (Extra) -->
+<div class="col-span-12 md:col-span-4 lg:col-span-3">
+<div class="glass-card p-md rounded-2xl flex flex-col gap-md">
+<div class="h-40 rounded-xl bg-surface-container-high overflow-hidden relative group">
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-5xl text-primary opacity-20">javascript</span>
+</div>
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-md">
+<button class="w-10 h-10 rounded-full bg-surface-dim border border-white/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-body-md">visibility</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-dim border border-white/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-body-md">download</span>
+</button>
+</div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary mb-xs">SOURCE CODE</p>
+<h4 class="font-body-md text-body-md font-bold truncate">theme_config_utils.js</h4>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-60">4 KB • 1 week ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Only for specific screens) -->
+<button class="fixed bottom-lg right-lg w-16 h-16 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined text-3xl">add</span>
+<div class="absolute right-20 bg-surface-container-high px-md py-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border border-white/10 whitespace-nowrap">
+<span class="font-label-md text-label-md">New Document</span>
+</div>
+</button>
+<script>
+        // Micro-interaction: Drag and Drop hover state
+        const uploadZone = document.querySelector('.upload-dashed');
+        if (uploadZone) {
+            ['dragenter', 'dragover'].forEach(eventName => {
+                uploadZone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    uploadZone.classList.add('bg-primary/10');
+                }, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                uploadZone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    uploadZone.classList.remove('bg-primary/10');
+                }, false);
+            });
+        }
+
+        // Simulating upload progress micro-animation
+        const progressBars = document.querySelectorAll('.progress-gradient');
+        progressBars.forEach(bar => {
+            const currentWidth = bar.style.width;
+            bar.style.width = '0%';
+            setTimeout(() => {
+                bar.style.transition = 'width 1.5s cubic-bezier(0.4, 0, 0.2, 1)';
+                bar.style.width = currentWidth;
+            }, 500);
+        });
+    </script>
+</body></html>

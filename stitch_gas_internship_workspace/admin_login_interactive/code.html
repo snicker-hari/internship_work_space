@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Login | GAS Internship Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#ffb59d",
+                    "primary-fixed": "#dae1ff",
+                    "on-primary": "#002b75",
+                    "on-background": "#dae2fd",
+                    "surface-container-highest": "#2d3449",
+                    "on-surface": "#dae2fd",
+                    "on-secondary-container": "#b0b2ff",
+                    "tertiary-fixed": "#ffdbd0",
+                    "tertiary-container": "#cc4204",
+                    "on-tertiary-fixed": "#390c00",
+                    "error": "#ffb4ab",
+                    "on-secondary-fixed-variant": "#2f2ebe",
+                    "surface-container-lowest": "#060e20",
+                    "surface-container-low": "#131b2e",
+                    "secondary": "#c0c1ff",
+                    "on-primary-fixed-variant": "#003fa4",
+                    "on-primary-container": "#f8f7ff",
+                    "surface": "#0b1326",
+                    "surface-variant": "#2d3449",
+                    "error-container": "#93000a",
+                    "tertiary": "#ffb59d",
+                    "inverse-primary": "#0054d6",
+                    "secondary-fixed": "#e1e0ff",
+                    "outline": "#8c90a1",
+                    "surface-bright": "#31394d",
+                    "background": "#0b1326",
+                    "outline-variant": "#424656",
+                    "surface-tint": "#b3c5ff",
+                    "on-tertiary-container": "#fff6f4",
+                    "secondary-fixed-dim": "#c0c1ff",
+                    "inverse-on-surface": "#283044",
+                    "on-error-container": "#ffdad6",
+                    "primary": "#b3c5ff",
+                    "on-secondary": "#1000a9",
+                    "inverse-surface": "#dae2fd",
+                    "on-error": "#690005",
+                    "on-tertiary": "#5d1900",
+                    "on-surface-variant": "#c2c6d8",
+                    "secondary-container": "#3131c0",
+                    "primary-container": "#0066ff",
+                    "on-primary-fixed": "#001849",
+                    "on-secondary-fixed": "#07006c",
+                    "surface-container": "#171f33",
+                    "surface-dim": "#0b1326",
+                    "surface-container-high": "#222a3d",
+                    "primary-fixed-dim": "#b3c5ff",
+                    "on-tertiary-fixed-variant": "#832600"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "sidebar_width": "260px",
+                    "xl": "40px",
+                    "lg": "24px",
+                    "2xl": "64px",
+                    "gutter": "24px",
+                    "sm": "8px",
+                    "base": "4px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            overflow: hidden;
+        }
+        .mesh-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(0, 84, 214, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(49, 49, 192, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+        .mesh-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(140, 144, 161, 0.05) 1px, transparent 1px);
+            background-size: 32px 32px;
+            z-index: -1;
+        }
+        .scanner-line {
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(to bottom, transparent, rgba(0, 102, 255, 0.08), transparent);
+            animation: scan 6s ease-in-out infinite;
+            z-index: -1;
+        }
+        @keyframes scan {
+            0% { top: -40%; }
+            50% { top: 100%; }
+            100% { top: -40%; }
+        }
+        .glass-card {
+            background: rgba(11, 19, 38, 0.6);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .input-glow:focus {
+            box-shadow: 0 0 15px rgba(0, 102, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-md">
+<!-- Background Layers -->
+<div class="mesh-gradient"></div>
+<div class="mesh-pattern"></div>
+<div class="scanner-line"></div>
+<main class="w-full max-w-[440px] z-10">
+<!-- Logo / Header Section -->
+<div class="text-center mb-xl">
+<div class="inline-flex items-center justify-center w-16 h-16 rounded-xl bg-primary-container mb-md shadow-lg shadow-primary-container/20 overflow-hidden">
+<img alt="GAS Logo" class="w-10 h-10" data-alt="A minimalist and high-tech vector logo representing a global aerospace company. The design features sharp geometric shapes in Electric Blue and silver, conveying speed and precision. It is set against a clean, deep navy background with a soft ambient glow that highlights its sophisticated corporate identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7OC8yp4nTt5xRU_zAVRWMvPWc8R2PQIcd7XJ76PHVQae60-9DZ6gukNFtaYhjz1k9WXnTXCKrCWuOps55krZeX3IaA10kEePgPAtPW6ExvODClPex29DQrI6eBfR_MqoLGsjAZPwey0VMwmemIYU6gge4jPmW-ZAzIFpNL8vBPY5P7K3YMuNCLA6HyZpcAayyPWg4F_ChIzG6WsSo-vzZCyeY9H7_U8kqVo6Duug8EzPCh0W97d1auQHKypiHkFq30ItwSh8EQRlA"/>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs">GAS Internship</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Workspace Administration</p>
+</div>
+<!-- Secure Badge -->
+<div class="flex justify-center mb-lg">
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/30">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-md text-label-md text-primary tracking-wider uppercase">Secure Access Only</span>
+</div>
+</div>
+<!-- Login Card -->
+<div class="glass-card rounded-2xl p-xl relative overflow-hidden transition-all duration-500 hover:-translate-y-1">
+<!-- Subtle internal glow -->
+<div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent"></div>
+<form class="space-y-lg">
+<!-- Email Field -->
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant block ml-1 uppercase" for="email">Admin Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[20px]">alternate_email</span>
+<input class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl py-4 pl-12 pr-4 text-on-surface font-body-md focus:outline-none focus:border-primary-container input-glow transition-all duration-200 placeholder:text-outline/50" id="email" name="email" placeholder="admin@gas-aerospace.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-sm">
+<div class="flex justify-between items-center px-1">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase" for="password">Password</label>
+<a class="font-label-md text-label-md text-primary hover:text-primary-fixed transition-colors" href="#">Forgot Access?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[20px]">lock</span>
+<input class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl py-4 pl-12 pr-12 text-on-surface font-body-md focus:outline-none focus:border-primary-container input-glow transition-all duration-200" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center gap-3 px-1">
+<div class="relative flex items-center">
+<input class="w-5 h-5 rounded border-outline-variant/30 bg-surface-container-high text-primary-container focus:ring-primary-container/20 focus:ring-offset-0" id="remember" type="checkbox"/>
+</div>
+<label class="font-body-sm text-body-sm text-on-surface-variant cursor-pointer" for="remember">Recognize this workstation</label>
+</div>
+<!-- Submit Button -->
+<button class="w-full bg-primary-container hover:bg-primary-container/90 text-on-primary-container font-headline-md text-headline-md py-4 rounded-xl shadow-lg shadow-primary-container/20 transition-all duration-200 active:scale-[0.98] flex items-center justify-center gap-2" type="submit">
+                    Initialize Session
+                    <span class="material-symbols-outlined">login</span>
+</button>
+</form>
+<div class="mt-lg pt-lg border-t border-outline-variant/20 flex flex-col items-center gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant/60 text-center">
+                    Authorized personnel only. All access attempts are logged and monitored via GAS security protocols.
+                </p>
+</div>
+</div>
+<!-- Footer Link -->
+<div class="text-center mt-xl">
+<a class="inline-flex items-center gap-2 font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all group" href="{{DATA:SCREEN:SCREEN_25}}">
+<span class="material-symbols-outlined text-[18px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                Back to Main Site
+            </a>
+</div>
+</main>
+<!-- Visual Atmosphere: Interactive Micro-glow -->
+<div class="fixed w-[600px] h-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none z-0 opacity-20 transition-opacity duration-1000" id="cursor-glow" style="background: radial-gradient(circle, rgba(0, 102, 255, 0.1) 0%, transparent 70%);"></div>
+<script>
+        // Micro-interaction: Cursor follow glow
+        const glow = document.getElementById('cursor-glow');
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            glow.style.left = `${x}px`;
+            glow.style.top = `${y}px`;
+        });
+
+        // Form focus effect
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                glow.style.opacity = '0.4';
+            });
+            input.addEventListener('blur', () => {
+                glow.style.opacity = '0.2';
+            });
+        });
+
+        // Password visibility toggle
+        const toggleBtn = document.querySelector('button[type="button"]');
+        const passInput = document.getElementById('password');
+        toggleBtn.addEventListener('click', () => {
+            const type = passInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passInput.setAttribute('type', type);
+            const icon = toggleBtn.querySelector('span');
+            icon.textContent = type === 'password' ? 'visibility' : 'visibility_off';
+        });
+
+        // Submission Simulation & Redirection
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> Authenticating...';
+            btn.disabled = true;
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+            
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined text-green-400">check_circle</span> Access Granted';
+                btn.classList.remove('bg-primary-container');
+                btn.classList.add('bg-green-900/40', 'border', 'border-green-500/50', 'text-green-400');
+                
+                // Redirect to Dashboard after success animation
+                setTimeout(() => {
+                    window.location.href = "{{DATA:SCREEN:SCREEN_10}}";
+                }, 800);
+            }, 1500);
+        });
+    </script>
+</body></html>
